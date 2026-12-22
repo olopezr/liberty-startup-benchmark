@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Informe detallado de la matriz igualada Java 25 para el inicio de Open Liberty: método, resultados, evidencia y limitaciones.">
+  <title>Informe detallado · Benchmark de inicio de Open Liberty</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#0b1220; --panel:#121d2d; --line:#27374b; --text:#edf3fa; --muted:#aab9ca; --accent:#7dd3a7; --blue:#8bbcff; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { width:min(100% - 32px, 980px); margin:0 auto; padding:52px 0 72px; }
+    .eyebrow { color:var(--accent); font:600 13px/1.4 ui-monospace,SFMono-Regular,monospace; letter-spacing:.09em; text-transform:uppercase; }
+    h1 { max-width:820px; margin:12px 0 16px; font-size:clamp(2.1rem,6vw,3.7rem); line-height:1.08; letter-spacing:-.04em; }
+    h2 { margin:0 0 12px; font-size:1.45rem; letter-spacing:-.025em; }
+    p { margin:0 0 15px; }
+    .intro,.muted { color:var(--muted); }
+    .intro { max-width:780px; font-size:1.12rem; }
+    .links { margin-top:22px; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:30px 0 20px; }
+    .card,section { border:1px solid var(--line); border-radius:14px; background:var(--panel); }
+    .card { padding:22px; }
+    .runtime { color:var(--muted); font-size:.9rem; }
+    .value { margin:8px 0 0; font:650 clamp(1.6rem,5vw,2.3rem)/1.2 ui-monospace,SFMono-Regular,monospace; letter-spacing:-.04em; }
+    .unit { color:var(--muted); font:400 .8rem/1.4 ui-sans-serif,system-ui,sans-serif; letter-spacing:0; }
+    .delta { margin:18px 0 0; padding:16px 18px; border-left:3px solid var(--accent); background:#12251f; border-radius:0 10px 10px 0; }
+    section { margin-top:18px; padding:24px; }
+    table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+    th,td { padding:11px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { color:var(--muted); font-size:.86rem; font-weight:600; }
+    code { color:var(--blue); font:.92em ui-monospace,SFMono-Regular,monospace; overflow-wrap:anywhere; }
+    ol { margin:8px 0 16px; padding-left:1.35rem; }
+    li { margin:7px 0; padding-left:4px; }
+    a { color:var(--blue); text-underline-offset:3px; }
+    a:focus-visible { outline:3px solid var(--accent); outline-offset:4px; border-radius:3px; }
+    footer { margin-top:26px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+    @media (max-width:620px) { main { padding-top:34px; } .grid { grid-template-columns:1fr; } section { padding:18px; } th,td { padding:9px 6px; font-size:.88rem; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Open Liberty · Informe de benchmark · Java 25</div>
+    <h1>Inicio convencional: runtimes Java 25 en una matriz igualada</h1>
+    <p class="intro">Este informe presenta los resultados completos de una matriz de inicio de Open Liberty. Cada escenario aporta 30 mediciones aceptadas tras excluir 10 warmups. Se midió el tiempo desde el inicio del proceso hasta readiness y hasta una respuesta REST funcional.</p>
+    <p class="links"><a href="index.html">Full report (English)</a> · <a href="README.md">Reproducible process (English)</a> · <a href="README.es.md">Proceso reproducible (Español)</a> · <a href="results/java25-matched-2026-12-23.jsonl">Evidencia medida JSONL</a></p>
+  </header>
+  <div class="grid" aria-label="Resultados funcionales por runtime">
+    <article class="card"><div class="runtime">IBM Semeru · OpenJ9 25.0.5.10</div><p class="value">19.472 <span class="unit">ms p50 funcional</span></p><p class="muted">p95: 20.442 ms · n = 30</p></article>
+    <article class="card"><div class="runtime">Eclipse Temurin · HotSpot 25.0.5.1</div><p class="value">19.889 <span class="unit">ms p50 funcional</span></p><p class="muted">p95: 20.602 ms · n = 30</p></article>
+  </div>
+  <p class="delta"><strong>Observado en esta ejecución:</strong> OpenJ9 tuvo p50 funcional 417 ms (2,1 %) menor y p95 160 ms (0,8 %) menor que HotSpot. La diferencia es pequeña y específica de esta carga; no representa un ranking general de JVM.</p>
+
+  <section><h2>Resultados</h2>
+    <table><thead><tr><th>Escenario</th><th>Runtime</th><th>Mediciones válidas</th><th>Readiness p50 / p95</th><th>Funcional p50 / p95</th></tr></thead><tbody>
+      <tr><td><code>oj-base</code></td><td>Semeru / OpenJ9 25.0.5.10</td><td>30 / 30</td><td>19.423 / 20.360 ms</td><td>19.472 / 20.442 ms</td></tr>
+      <tr><td><code>hs-base</code></td><td>Temurin / HotSpot 25.0.5.1</td><td>30 / 30</td><td>19.798 / 20.519 ms</td><td>19.889 / 20.602 ms</td></tr>
+    </tbody></table><p class="muted">Los percentiles usan las 30 mediciones aceptadas por escenario; los warmups no se incluyen.</p>
+  </section>
+
+  <section><h2>Contexto histórico: no es una comparación causal de versiones Java</h2>
+    <p>El lote publicado anteriormente mezclaba OpenJ9 21.0.13.10 con HotSpot 25.0.5.1. Sus medianas funcionales publicadas fueron 27.452 ms y 20.123 ms, una diferencia aparente de 7.329 ms. En la matriz igualada Java 25, la diferencia entre runtimes fue 417 ms.</p>
+    <p>Los lotes no controlaron todas las condiciones y no demuestran que una actualización Java causara la diferencia. Las cifras históricas se transcriben de valores publicados; aquí no están disponibles los JSON originales para recalcularlos.</p>
+    <table><thead><tr><th>Lote</th><th>OpenJ9</th><th>HotSpot</th><th>Diferencia p50 funcional</th></tr></thead><tbody>
+      <tr><td>Publicado anteriormente</td><td>21.0.13.10 · 27.452 ms</td><td>25.0.5.1 · 20.123 ms</td><td>OpenJ9 +7.329 ms (+36,4 %)</td></tr>
+      <tr><td>Matriz igualada Java 25</td><td>25.0.5.10 · 19.472 ms</td><td>25.0.5.1 · 19.889 ms</td><td>OpenJ9 −417 ms (−2,1 %)</td></tr>
+    </tbody></table>
+  </section>
+
+  <section><h2>Contrato de comparación</h2>
+    <table><tbody>
+      <tr><th>Open Liberty</th><td>26.0.0.11</td></tr>
+      <tr><th>Escenario OpenJ9</th><td>IBM Semeru / OpenJ9 25.0.5.10</td></tr>
+      <tr><th>Escenario HotSpot</th><td>Eclipse Temurin / HotSpot 25.0.5.1</td></tr>
+      <tr><th>SHA-256 de aplicación</th><td><code>457e801461959c6edc2522aa38376fe6bbf5ed5672c4aafc6c231b96bb3c414f</code></td></tr>
+      <tr><th>SHA-256 de configuración Liberty</th><td><code>bc25941f954bc7471255cb4abed68bf6a86b84bee073b1ddf646fc7a6f36100b</code></td></tr>
+      <tr><th>Imágenes runtime</th><td>Fijadas por digest; misma composición de imagen base en ambos escenarios.</td></tr>
+      <tr><th>Límites de recursos</th><td>Idénticos entre escenarios.</td></tr>
+    </tbody></table><p>Aplicación, configuración, endpoints, límites de heap, modo de red y procedimiento se mantuvieron iguales. El orden de escenarios se alternó entre rondas.</p>
+  </section>
+
+  <section><h2>Protocolo de medición y aceptación</h2>
+    <ol>
+      <li>Construir la aplicación antes de medir y usar imágenes runtime fijadas por digest.</li>
+      <li>Validar las imágenes y ejecutar una prueba de humo.</li>
+      <li>Ejecutar 10 warmups por escenario y excluirlos del agregado.</li>
+      <li>Ejecutar 30 rondas intercaladas de medición para <code>oj-base</code> y <code>hs-base</code>.</li>
+      <li>Aceptar solo ejecuciones exitosas, con validación de escenario aprobada y timestamps presentes y ordenados.</li>
+      <li>Exigir HTTP 200 y JSON válido tanto en readiness como en los endpoints funcionales.</li>
+      <li>Calcular percentiles usando índice <code>floor((n − 1) × percentil)</code> sobre duraciones ordenadas.</li>
+    </ol><p>Los 60 registros publicados cumplen los criterios de aceptación. Esta matriz cubre inicio convencional; no mide Shared Classes Cache, InstantOn, AOT, throughput sostenido ni escalabilidad.</p>
+  </section>
+
+  <section><h2>Interpretación y limitaciones</h2>
+    <p>Ambas medianas rondan los 20 segundos y la diferencia observada es 417 ms. Una sola matriz no establece significancia estadística ni rendimiento esperado en otras aplicaciones, equipos o entornos. Repetir bajo condiciones estables antes de tomar decisiones de plataforma o SLO.</p>
+    <p>La comparación es específica de esta carga y cubre solo inicio convencional. La variación entre ejecuciones y la contención externa pueden ser relevantes cuando las diferencias son pequeñas.</p>
+    <p>Este informe omite identidad, inventario y utilización del host de medición.</p>
+  </section>
+
+  <section><h2>Evidencia y reproducibilidad</h2>
+    <p>El JSONL contiene 60 registros medidos compactos: 30 por escenario. Conserva timestamps de proceso, readiness y respuesta funcional, hashes de entradas, runtime, estado y aceptación. Los warmups están excluidos.</p>
+    <p>SHA-256 del archivo: <code>6808df0ba02f321cf1700c39395ff48e2c5c98ca9772791a9c9bacb14b64a3a6</code>.</p>
+    <p><a href="results/java25-matched-2026-12-23.jsonl">Descargar evidencia JSONL</a></p>
+    <pre><code>sha256sum results/java25-matched-2026-12-23.jsonl
+jq -s 'group_by(.scenario) | map({scenario: .[0].scenario, runs: length})' results/java25-matched-2026-12-23.jsonl</code></pre>
+  </section>
+  <footer>Benchmark de inicio de Open Liberty · Matriz igualada Java 25 · Lote medido 2026-12-23</footer>
+</main>
+</body>
+</html>
