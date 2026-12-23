@@ -27,6 +27,7 @@
     section { margin-top:18px; padding:24px; }
     .chart { margin:22px 0 8px; overflow-x:auto; }
     pre { max-width:100%; overflow-x:auto; }
+    pre code { white-space:pre-wrap; overflow-wrap:anywhere; }
     .chart svg { display:block; width:100%; min-width:760px; height:auto; }
     .chart text { fill:var(--muted); font:13px ui-sans-serif,system-ui,sans-serif; }
     .chart .scenario { fill:var(--text); font-weight:650; }
@@ -99,11 +100,11 @@
           <line class="range current" x1="661" y1="290" x2="675" y2="290" /><circle class="p50 current" cx="661" cy="290" r="6" /><line class="p95 current" x1="675" y1="283" x2="675" y2="297" /><text x="683" y="294">19,9–20,6</text>
           <line class="range historical" x1="666" y1="340" x2="763" y2="340" /><circle class="p50 historical" cx="666" cy="340" r="6" /><line class="p95 historical" x1="763" y1="333" x2="763" y2="347" /><text x="771" y="344">20,1–25,1</text>
         </g>
-        <g aria-hidden="true" transform="translate(285 380)">
+        <g aria-hidden="true" transform="translate(285 365)">
           <line class="range current legend-swatch" x1="0" y1="0" x2="26" y2="0" /><text x="34" y="4">Lote actual</text>
-          <line class="range historical legend-swatch" x1="145" y1="0" x2="171" y2="0" /><text x="179" y="4">Resultado histórico</text>
-          <circle class="p50 current" cx="365" cy="0" r="6" /><text x="377" y="4">p50</text>
-          <line class="p95 current" x1="440" y1="-7" x2="440" y2="7" /><text x="450" y="4">p95</text>
+          <line class="range historical legend-swatch" x1="150" y1="0" x2="176" y2="0" /><text x="184" y="4">Resultado histórico</text>
+          <circle class="p50 current" cx="0" cy="24" r="6" /><text x="12" y="28">p50</text>
+          <line class="p95 current" x1="75" y1="17" x2="75" y2="31" /><text x="85" y="28">p95</text>
         </g>
       </svg>
       <figcaption id="timing-chart-caption" class="chart-caption">Tiempo de respuesta funcional, p50 a p95 (segundos). Punto = p50; marca final = p95. Verde continuo = lote actual; azul discontinuo = resultado histórico. La tabla muestra los valores exactos y los tamaños de muestra; los escenarios no medidos se omiten, no se representan como cero.</figcaption>
@@ -154,11 +155,27 @@
   </section>
 
   <section><h2>Evidencia y reproducibilidad</h2>
-    <p>El JSONL base Java 25 contiene 60 registros: 30 para cada uno de <code>oj-base</code> y <code>hs-base</code>. El JSONL SCC Java 25 contiene 30 registros aceptados de <code>oj-scc-warm</code>. El JSONL InstantOn Java 25 contiene 30 restauraciones aceptadas, todas con estado exitoso, optimización aceptada y marcador <code>CWWKC0452I</code>. El JSONL Java 21 contiene 30 registros aceptados de <code>hs-base</code>. Todos conservan timestamps, hashes, runtime, estado y aceptación; los warmups están excluidos.</p>
-    <p>SHA-256 base Java 25: <code>6808df0ba02f321cf1700c39395ff48e2c5c98ca9772791a9c9bacb14b64a3a6</code>. SHA-256 SCC Java 25: <code>ca27e741b6e77adad33c4c769e833f70917844c855ed27a8ad94141644d329d6</code>. SHA-256 InstantOn Java 25: <code>446b3104fda764e7d2ab16843b044bc0d3c1101810ff6a0c978b0700eddc88a1</code>. SHA-256 Java 21: <code>1d07bc0af0ddfaac3cf38550816f3a2d05502fff827c07c55cc445490cda03a2</code>.</p>
+    <p>El JSONL base Java 25 contiene 60 registros: 30 para cada uno de <code>oj-base</code> y <code>hs-base</code>. El JSONL SCC Java 25 contiene 30 registros aceptados de <code>oj-scc-warm</code>. El JSONL InstantOn Java 25 contiene 30 restauraciones aceptadas, todas con estado exitoso, optimización aceptada y marcador <code>CWWKC0452I</code>. El JSONL Java 21 contiene 30 registros aceptados de <code>hs-base</code>. Los registros publicados conservan timestamps, hashes de entradas, runtime, estado y aceptación de optimización, pero omiten inventario del host, rutas de instalaciones locales y metadatos de diagnósticos/recursos no publicados; los warmups están excluidos.</p>
+    <p>SHA-256 base Java 25: <code>6808df0ba02f321cf1700c39395ff48e2c5c98ca9772791a9c9bacb14b64a3a6</code>. SHA-256 SCC Java 25: <code>bd459a9e24980edd21a5d46c933471f63578fd7074b0400cefcab3c29ba52c9e</code>. SHA-256 InstantOn Java 25: <code>93fb3737af4459df699d1d7ca16cd009f14e5a79930c5f7d265a0e050d5d9be6</code>. SHA-256 Java 21: <code>1d07bc0af0ddfaac3cf38550816f3a2d05502fff827c07c55cc445490cda03a2</code>.</p>
     <p><a href="results/java25-matched-2026-12-23.jsonl">Descargar JSONL base Java 25</a> · <a href="results/java25-oj-scc-warm-2026-12-23.jsonl">Descargar JSONL SCC Java 25</a> · <a href="results/java25-oj-instanton-restore-2026-12-23.jsonl">Descargar JSONL InstantOn Java 25</a> · <a href="results/java21-hs-base-2026-12-23.jsonl">Descargar JSONL HotSpot Java 21</a></p>
-    <pre><code>sha256sum results/java25-matched-2026-12-23.jsonl results/java25-oj-scc-warm-2026-12-23.jsonl results/java25-oj-instanton-restore-2026-12-23.jsonl results/java21-hs-base-2026-12-23.jsonl
-jq -s 'group_by(.scenario) | map({scenario: .[0].scenario, runs: length, accepted: map(select(.status == "success" and .optimization.accepted == true)) | length})' results/java25-matched-2026-12-23.jsonl results/java25-oj-scc-warm-2026-12-23.jsonl results/java25-oj-instanton-restore-2026-12-23.jsonl results/java21-hs-base-2026-12-23.jsonl</code></pre>
+    <pre><code>sha256sum \
+  results/java25-matched-2026-12-23.jsonl \
+  results/java25-oj-scc-warm-2026-12-23.jsonl \
+  results/java25-oj-instanton-restore-2026-12-23.jsonl \
+  results/java21-hs-base-2026-12-23.jsonl
+
+jq -s '
+  group_by(.scenario)
+  | map({
+      scenario: .[0].scenario,
+      runs: length,
+      accepted: map(select(.status == "success" and .optimization.accepted == true)) | length
+    })
+' \
+  results/java25-matched-2026-12-23.jsonl \
+  results/java25-oj-scc-warm-2026-12-23.jsonl \
+  results/java25-oj-instanton-restore-2026-12-23.jsonl \
+  results/java21-hs-base-2026-12-23.jsonl</code></pre>
   </section>
   <footer>Benchmark de inicio de Open Liberty · Comparación Java 21 y Java 25 · Lote Java 25 2026-12-23</footer>
 </main>

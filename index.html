@@ -27,6 +27,7 @@
     section { margin-top:18px; padding:24px; }
     .chart { margin:22px 0 8px; overflow-x:auto; }
     pre { max-width:100%; overflow-x:auto; }
+    pre code { white-space:pre-wrap; overflow-wrap:anywhere; }
     .chart svg { display:block; width:100%; min-width:760px; height:auto; }
     .chart text { fill:var(--muted); font:13px ui-sans-serif,system-ui,sans-serif; }
     .chart .scenario { fill:var(--text); font-weight:650; }
@@ -101,11 +102,11 @@
           <line class="range current" x1="661" y1="290" x2="675" y2="290" /><circle class="p50 current" cx="661" cy="290" r="6" /><line class="p95 current" x1="675" y1="283" x2="675" y2="297" /><text x="683" y="294">19.9–20.6</text>
           <line class="range historical" x1="666" y1="340" x2="763" y2="340" /><circle class="p50 historical" cx="666" cy="340" r="6" /><line class="p95 historical" x1="763" y1="333" x2="763" y2="347" /><text x="771" y="344">20.1–25.1</text>
         </g>
-        <g aria-hidden="true" transform="translate(285 380)">
+        <g aria-hidden="true" transform="translate(285 365)">
           <line class="range current legend-swatch" x1="0" y1="0" x2="26" y2="0" /><text x="34" y="4">Current batch</text>
-          <line class="range historical legend-swatch" x1="155" y1="0" x2="181" y2="0" /><text x="189" y="4">Historical result</text>
-          <circle class="p50 current" cx="350" cy="0" r="6" /><text x="362" y="4">p50</text>
-          <line class="p95 current" x1="425" y1="-7" x2="425" y2="7" /><text x="435" y="4">p95</text>
+          <line class="range historical legend-swatch" x1="190" y1="0" x2="216" y2="0" /><text x="224" y="4">Historical result</text>
+          <circle class="p50 current" cx="0" cy="24" r="6" /><text x="12" y="28">p50</text>
+          <line class="p95 current" x1="75" y1="17" x2="75" y2="31" /><text x="85" y="28">p95</text>
         </g>
       </svg>
       <figcaption id="timing-chart-caption" class="chart-caption">Functional response time, p50 to p95 (seconds). Point = p50; end cap = p95. Solid green = current batch; dashed blue = historical result. Exact values and sample counts are in the table below; unmeasured scenarios are omitted, not shown as zero.</figcaption>
@@ -165,11 +166,27 @@
 
   <section aria-labelledby="evidence-title">
     <h2 id="evidence-title">Evidence and reproducibility</h2>
-    <p>The baseline Java 25 JSONL contains 60 records: 30 each for <code>oj-base</code> and <code>hs-base</code>. The separate Java 25 SCC JSONL contains 30 accepted <code>oj-scc-warm</code> records. The Java 25 InstantOn JSONL contains 30 accepted <code>oj-instanton-restore</code> restores; every corresponding run log records <code>CWWKC0452I</code>. Java 21 JSONL contains 30 accepted <code>hs-base</code> records. All streams preserve timestamps, input hashes, runtime, status, and optimization acceptance; warmups are excluded.</p>
-    <p>Java 25 baseline SHA-256: <code>6808df0ba02f321cf1700c39395ff48e2c5c98ca9772791a9c9bacb14b64a3a6</code>. Java 25 SCC SHA-256: <code>ca27e741b6e77adad33c4c769e833f70917844c855ed27a8ad94141644d329d6</code>. Java 25 InstantOn SHA-256: <code>446b3104fda764e7d2ab16843b044bc0d3c1101810ff6a0c978b0700eddc88a1</code>. Java 21 SHA-256: <code>1d07bc0af0ddfaac3cf38550816f3a2d05502fff827c07c55cc445490cda03a2</code>.</p>
+    <p>The baseline Java 25 JSONL contains 60 records: 30 each for <code>oj-base</code> and <code>hs-base</code>. The separate Java 25 SCC JSONL contains 30 accepted <code>oj-scc-warm</code> records. The Java 25 InstantOn JSONL contains 30 accepted <code>oj-instanton-restore</code> restores; every corresponding run log records <code>CWWKC0452I</code>. Java 21 JSONL contains 30 accepted <code>hs-base</code> records. The published streams retain timestamps, input hashes, runtime, status, and optimization acceptance while omitting host inventory, local installation paths, and non-published diagnostic/resource metadata; warmups are excluded.</p>
+    <p>Java 25 baseline SHA-256: <code>6808df0ba02f321cf1700c39395ff48e2c5c98ca9772791a9c9bacb14b64a3a6</code>. Java 25 SCC SHA-256: <code>bd459a9e24980edd21a5d46c933471f63578fd7074b0400cefcab3c29ba52c9e</code>. Java 25 InstantOn SHA-256: <code>93fb3737af4459df699d1d7ca16cd009f14e5a79930c5f7d265a0e050d5d9be6</code>. Java 21 SHA-256: <code>1d07bc0af0ddfaac3cf38550816f3a2d05502fff827c07c55cc445490cda03a2</code>.</p>
     <p><a href="results/java25-matched-2026-12-23.jsonl">Download Java 25 baseline JSONL</a> · <a href="results/java25-oj-scc-warm-2026-12-23.jsonl">Download Java 25 SCC JSONL</a> · <a href="results/java25-oj-instanton-restore-2026-12-23.jsonl">Download Java 25 InstantOn JSONL</a> · <a href="results/java21-hs-base-2026-12-23.jsonl">Download Java 21 HotSpot JSONL</a> · <a href="README.md">English README</a> · <a href="README.es.md">README en español</a></p>
-    <pre><code>sha256sum results/java25-matched-2026-12-23.jsonl results/java25-oj-scc-warm-2026-12-23.jsonl results/java25-oj-instanton-restore-2026-12-23.jsonl results/java21-hs-base-2026-12-23.jsonl
-jq -s 'group_by(.scenario) | map({scenario: .[0].scenario, runs: length, accepted: map(select(.status == "success" and .optimization.accepted == true)) | length})' results/java25-matched-2026-12-23.jsonl results/java25-oj-scc-warm-2026-12-23.jsonl results/java25-oj-instanton-restore-2026-12-23.jsonl results/java21-hs-base-2026-12-23.jsonl</code></pre>
+    <pre><code>sha256sum \
+  results/java25-matched-2026-12-23.jsonl \
+  results/java25-oj-scc-warm-2026-12-23.jsonl \
+  results/java25-oj-instanton-restore-2026-12-23.jsonl \
+  results/java21-hs-base-2026-12-23.jsonl
+
+jq -s '
+  group_by(.scenario)
+  | map({
+      scenario: .[0].scenario,
+      runs: length,
+      accepted: map(select(.status == "success" and .optimization.accepted == true)) | length
+    })
+' \
+  results/java25-matched-2026-12-23.jsonl \
+  results/java25-oj-scc-warm-2026-12-23.jsonl \
+  results/java25-oj-instanton-restore-2026-12-23.jsonl \
+  results/java21-hs-base-2026-12-23.jsonl</code></pre>
   </section>
 
   <footer>Open Liberty startup benchmark · Java 21 and Java 25 comparison · Java 25 batch 2026-12-23</footer>

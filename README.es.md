@@ -27,9 +27,9 @@ Los lotes Java 25 midieron `oj-base`, `oj-scc-warm`, `oj-instanton-restore` y `h
 - [JSONL de restauración InstantOn Java 25](results/java25-oj-instanton-restore-2026-12-23.jsonl): 30 restauraciones aceptadas; 10 warmups excluidos y marcador `CWWKC0452I` en cada medición.
 - [JSONL de línea base HotSpot Java 21](results/java21-hs-base-2026-12-23.jsonl): 30 registros aceptados; 10 warmups excluidos.
 - SHA-256 de evidencia base Java 25: `6808df0ba02f321cf1700c39395ff48e2c5c98ca9772791a9c9bacb14b64a3a6`
-- SHA-256 de evidencia SCC Java 25: `ca27e741b6e77adad33c4c769e833f70917844c855ed27a8ad94141644d329d6`
+- SHA-256 de evidencia SCC Java 25: `bd459a9e24980edd21a5d46c933471f63578fd7074b0400cefcab3c29ba52c9e`
 - SHA-256 de evidencia Java 21: `1d07bc0af0ddfaac3cf38550816f3a2d05502fff827c07c55cc445490cda03a2`
-- SHA-256 de evidencia InstantOn Java 25: `446b3104fda764e7d2ab16843b044bc0d3c1101810ff6a0c978b0700eddc88a1`
+- SHA-256 de evidencia InstantOn Java 25: `93fb3737af4459df699d1d7ca16cd009f14e5a79930c5f7d265a0e050d5d9be6`
 
 El informe y el repositorio omiten intencionalmente datos de identificación, inventario y utilización del host de medición.
 
@@ -66,10 +66,10 @@ El benchmark mide el tiempo hasta readiness y disponibilidad REST funcional; no 
 ```bash
 sha256sum -c <(printf '%s  %s\n' '6808df0ba02f321cf1700c39395ff48e2c5c98ca9772791a9c9bacb14b64a3a6' 'results/java25-matched-2026-12-23.jsonl')
 sha256sum -c <(printf '%s  %s\n' '1d07bc0af0ddfaac3cf38550816f3a2d05502fff827c07c55cc445490cda03a2' 'results/java21-hs-base-2026-12-23.jsonl')
-sha256sum -c <(printf '%s  %s\n' 'ca27e741b6e77adad33c4c769e833f70917844c855ed27a8ad94141644d329d6' 'results/java25-oj-scc-warm-2026-12-23.jsonl')
-sha256sum -c <(printf '%s  %s\n' '446b3104fda764e7d2ab16843b044bc0d3c1101810ff6a0c978b0700eddc88a1' 'results/java25-oj-instanton-restore-2026-12-23.jsonl')
+sha256sum -c <(printf '%s  %s\n' 'bd459a9e24980edd21a5d46c933471f63578fd7074b0400cefcab3c29ba52c9e' 'results/java25-oj-scc-warm-2026-12-23.jsonl')
+sha256sum -c <(printf '%s  %s\n' '93fb3737af4459df699d1d7ca16cd009f14e5a79930c5f7d265a0e050d5d9be6' 'results/java25-oj-instanton-restore-2026-12-23.jsonl')
 jq -s 'group_by(.scenario) | map({scenario: .[0].scenario, runs: length, accepted: map(select(.status == "success" and .optimization.accepted == true)) | length})' \
   results/java25-matched-2026-12-23.jsonl results/java25-oj-scc-warm-2026-12-23.jsonl results/java25-oj-instanton-restore-2026-12-23.jsonl results/java21-hs-base-2026-12-23.jsonl
 ```
 
-Resultado esperado: 60 registros base Java 25 aceptados, 30 registros SCC Java 25 aceptados, 30 restauraciones InstantOn Java 25 aceptadas y 30 registros Java 21 `hs-base` aceptados. AOT del lote actual sigue sin medirse. SHA-256 JSONL InstantOn: `446b3104fda764e7d2ab16843b044bc0d3c1101810ff6a0c978b0700eddc88a1`.
+Resultado esperado: 60 registros base Java 25 aceptados, 30 registros SCC Java 25 aceptados, 30 restauraciones InstantOn Java 25 aceptadas y 30 registros Java 21 `hs-base` aceptados. AOT del lote actual sigue sin medirse. SHA-256 JSONL InstantOn: `93fb3737af4459df699d1d7ca16cd009f14e5a79930c5f7d265a0e050d5d9be6`.
