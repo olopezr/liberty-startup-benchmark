@@ -14,7 +14,8 @@ El lote publicado anteriormente mezclaba OpenJ9 21 con HotSpot 25. La diferencia
 
 ## Informe y evidencia
 
-- [Informe interactivo del benchmark](https://olopezr.github.io/liberty-startup-benchmark/)
+- [Detailed HTML report (English)](https://olopezr.github.io/liberty-startup-benchmark/index.html)
+- [Informe HTML detallado (Español)](https://olopezr.github.io/liberty-startup-benchmark/index.es.html)
 - [JSONL de mediciones](results/java25-matched-2026-12-23.jsonl): 60 registros, 30 por runtime; warmups excluidos.
 - [SHA-256 de la evidencia](#integridad-de-la-evidencia): `6808df0ba02f321cf1700c39395ff48e2c5c98ca9772791a9c9bacb14b64a3a6`
 

@@ -14,7 +14,8 @@ The previously published batch mixed OpenJ9 21 with HotSpot 25. Its reported gap
 
 ## Report and evidence
 
-- [Interactive benchmark report](https://olopezr.github.io/liberty-startup-benchmark/)
+- [Detailed HTML benchmark report (English)](https://olopezr.github.io/liberty-startup-benchmark/index.html)
+- [Detailed HTML benchmark report (Español)](https://olopezr.github.io/liberty-startup-benchmark/index.es.html)
 - [Measured-run JSONL](results/java25-matched-2026-12-23.jsonl): 60 records, 30 per runtime; warmups excluded.
 - [SHA-256 of the evidence](#evidence-integrity): `6808df0ba02f321cf1700c39395ff48e2c5c98ca9772791a9c9bacb14b64a3a6`
 
