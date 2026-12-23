@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Detailed report for the matched Java 25 Open Liberty startup matrix: method, results, evidence, and limitations.">
+  <meta name="description" content="Open Liberty startup comparison for five scenarios across Java 21 and Java 25, with missing evidence identified explicitly.">
   <title>Detailed report · Open Liberty startup benchmark</title>
   <style>
     :root { color-scheme: light dark; --bg:#0b1220; --panel:#121d2d; --line:#27374b; --text:#edf3fa; --muted:#aab9ca; --accent:#7dd3a7; --blue:#8bbcff; --warning:#f2c879; }
@@ -41,53 +41,46 @@
 <body>
 <main>
   <header>
-    <div class="eyebrow">Open Liberty · Startup benchmark · Java 25</div>
-    <h1>Conventional startup: matched Java 25 runtimes</h1>
-    <p class="intro">This report presents the full results of a matched Open Liberty startup matrix. Each scenario contributes 30 accepted measurements after 10 excluded warmups. We measured elapsed time from process start to readiness and to a functional REST response.</p>
-    <p class="links"><a href="index.es.html">Informe detallado (Español)</a> · <a href="README.md">Reproducible process (English)</a> · <a href="README.es.md">Proceso reproducible (Español)</a> · <a href="results/java25-matched-2026-12-23.jsonl">Measured JSONL evidence</a></p>
+    <div class="eyebrow">Open Liberty · Startup benchmark · Java 21 and Java 25</div>
+    <h1>Five-scenario Java 21 and Java 25 comparison</h1>
+    <p class="intro">This report compares Java 21 and Java 25 evidence for the five requested scenarios. Historical Java 21 values cover three OpenJ9 scenarios, and the new Java 21 batch adds 30 accepted Temurin / HotSpot <code>hs-base</code> measurements. Java 21 AOT cache is unavailable in the tested Temurin 21 runtime. Current Java 25 batches cover <code>oj-base</code>, <code>oj-scc-warm</code>, <code>oj-instanton-restore</code>, and <code>hs-base</code>; current-batch AOT remains unmeasured. Missing measurements are identified explicitly rather than inferred.</p>
+    <p class="links"><a href="index.es.html">Informe detallado (Español)</a> · <a href="README.md">Reproducible process (English)</a> · <a href="README.es.md">Proceso reproducible (Español)</a> · <a href="results/java25-matched-2026-12-23.jsonl">Java 25 baseline JSONL</a> · <a href="results/java25-oj-scc-warm-2026-12-23.jsonl">Java 25 SCC JSONL</a> · <a href="results/java25-oj-instanton-restore-2026-12-23.jsonl">Java 25 InstantOn JSONL</a> · <a href="results/java21-hs-base-2026-12-23.jsonl">Java 21 HotSpot JSONL</a></p>
   </header>
 
-  <div class="grid" aria-label="Functional results by runtime">
-    <article class="card"><div class="runtime">IBM Semeru · OpenJ9 25.0.5.10</div><p class="value">19,472 <span class="unit">ms functional p50</span></p><p class="muted">p95: 20,442 ms · n = 30</p></article>
-    <article class="card"><div class="runtime">Eclipse Temurin · HotSpot 25.0.5.1</div><p class="value">19,889 <span class="unit">ms functional p50</span></p><p class="muted">p95: 20,602 ms · n = 30</p></article>
-  </div>
-  <p class="delta"><strong>Observed in this run:</strong> OpenJ9 functional p50 was 417 ms (2.1%) lower and p95 was 160 ms (0.8%) lower than HotSpot. This small difference is specific to this workload; it is not a general JVM ranking.</p>
 
   <section aria-labelledby="results-title">
-    <h2 id="results-title">Results</h2>
-    <table><thead><tr><th>Scenario</th><th>Runtime</th><th>Valid measurements</th><th>Readiness p50 / p95</th><th>Functional p50 / p95</th></tr></thead>
+    <h2 id="results-title">Java 21 and Java 25 results across the five scenarios</h2>
+    <p>The historical Java 21/OpenJ9 batch has 30 accepted measurements for its scenarios. The new Java 21 Temurin / HotSpot batch has 30 accepted <code>hs-base</code> measurements (10 warmups excluded); Java 21 AOT cache is unavailable because the tested runtime lacks <code>AOTCacheOutput</code>. Java 25 batches contain 30 accepted measurements each for <code>oj-base</code>, <code>oj-scc-warm</code>, <code>oj-instanton-restore</code>, and <code>hs-base</code>. InstantOn has 10 excluded warmups; each of its 30 measured restores has successful status, accepted optimization evidence, and a <code>CWWKC0452I</code> marker. Current-batch AOT remains unmeasured.</p>
+    <table><thead><tr><th>Scenario</th><th>Java 21 runtime and functional p50 / p95</th><th>Java 25 runtime and functional p50 / p95</th><th>Evidence status</th></tr></thead>
       <tbody>
-        <tr><td><code>oj-base</code></td><td>Semeru / OpenJ9 25.0.5.10</td><td>30 / 30</td><td>19,423 / 20,360 ms</td><td>19,472 / 20,442 ms</td></tr>
-        <tr><td><code>hs-base</code></td><td>Temurin / HotSpot 25.0.5.1</td><td>30 / 30</td><td>19,798 / 20,519 ms</td><td>19,889 / 20,602 ms</td></tr>
+        <tr><td><code>oj-base</code></td><td>Semeru / OpenJ9 21.0.13.10 · 27,452 / 32,321 ms (historical)</td><td>Semeru / OpenJ9 25.0.5.10 · 19,472 / 20,442 ms (30 accepted)</td><td>Historical Java 21; current Java 25 batch</td></tr>
+        <tr><td><code>oj-scc-warm</code></td><td>Semeru / OpenJ9 21.0.13.10 + SCC · 23,058 / 31,620 ms (historical)</td><td>Semeru / OpenJ9 25.0.5.10 + SCC · 18,865 / 19,647 ms (30 accepted)</td><td>Historical Java 21; current Java 25 batch</td></tr>
+        <tr><td><code>oj-instanton-restore</code></td><td>Semeru / OpenJ9 21.0.13.10 + InstantOn · 5,449 / 9,944 ms (historical)</td><td>Semeru / OpenJ9 25.0.5.10 + InstantOn · 5,680 / 5,855 ms (30 accepted)</td><td>Historical Java 21; current Java 25 batch</td></tr>
+        <tr><td><code>hs-base</code></td><td>Temurin / HotSpot 21.0.13.1 · 19,350 / 20,625 ms (30 accepted)</td><td>Temurin / HotSpot 25.0.5.1 · 19,889 / 20,602 ms (30 accepted); historical Java 25: 20,123 / 20,863 ms</td><td>One Java 21 and two Java 25 batches</td></tr>
+        <tr><td><code>hs-aot-warm</code></td><td>Not measured: tested Temurin 21 lacks <code>AOTCacheOutput</code></td><td>HotSpot 25 + AOT cache · 20,132 / 25,107 ms (historical)</td><td>Not measured on tested Java 21 runtime; current Java 25 batch missing</td></tr>
       </tbody>
     </table>
-    <p class="muted">Percentiles use the 30 accepted measurements per scenario; warmups are not included.</p>
+    <p class="muted">Historical values are transcribed from the previously published report, not recalculated from raw records. The Java 21 and Java 25 <code>hs-base</code> measurements use different application artifact hashes (<code>e8d4a965…</code> vs. <code>457e8014…</code>), so their difference is not a controlled Java-upgrade result. Do not attribute cross-batch changes causally to Java version. A dash means not measured or capability unavailable, as noted.</p>
   </section>
 
   <section aria-labelledby="history-title">
-    <h2 id="history-title">Historical context: not a causal Java-version comparison</h2>
-    <p>The previously published batch mixed OpenJ9 21.0.13.10 with HotSpot 25.0.5.1. Its published functional medians were 27,452 ms and 20,123 ms, an apparent 7,329 ms difference. In the matched Java 25 matrix, the runtime difference was 417 ms.</p>
-    <p>The batches did not control all conditions and do not show that a Java update caused the difference. Historical figures are transcribed published values; the original historical JSON files are not available here for recalculation.</p>
-    <table><thead><tr><th>Batch</th><th>OpenJ9</th><th>HotSpot</th><th>Functional p50 difference</th></tr></thead>
-      <tbody>
-        <tr><td>Previously published</td><td>21.0.13.10 · 27,452 ms</td><td>25.0.5.1 · 20,123 ms</td><td>OpenJ9 +7,329 ms (+36.4%)</td></tr>
-        <tr><td>Matched Java 25</td><td>25.0.5.10 · 19,472 ms</td><td>25.0.5.1 · 19,889 ms</td><td>OpenJ9 −417 ms (−2.1%)</td></tr>
-      </tbody>
-    </table>
+    <h2 id="history-title">Interpretation: incomplete Java-version coverage</h2>
+    <p>The comparison table shows all five requested scenarios, but the available measurements do not form complete five-scenario matrices for both Java 21 and Java 25. Java 21 <code>hs-base</code> is measured; Java 21 HotSpot AOT preflight rejects <code>-XX:AOTCacheOutput</code> on the tested Temurin 21 runtime. Java 25 InstantOn is measured in a 30-run batch after 10 excluded warmups; every measurement has accepted optimization evidence and a <code>CWWKC0452I</code> restore marker. Current-batch Java 25 AOT remains unmeasured. The SCC batch also has 30 accepted runs after 10 excluded warmups. Historical HotSpot runs are Java 25, not Java 21.</p>
+    <p>Historical percentiles are transcribed from previously published results; the original historical JSON files are unavailable here for recalculation.</p>
   </section>
 
   <section aria-labelledby="contract-title">
     <h2 id="contract-title">Comparison contract</h2>
     <table><tbody>
       <tr><th>Open Liberty</th><td>26.0.0.11</td></tr>
-      <tr><th>OpenJ9 scenario</th><td>IBM Semeru / OpenJ9 25.0.5.10</td></tr>
-      <tr><th>HotSpot scenario</th><td>Eclipse Temurin / HotSpot 25.0.5.1</td></tr>
-      <tr><th>Application SHA-256</th><td><code>457e801461959c6edc2522aa38376fe6bbf5ed5672c4aafc6c231b96bb3c414f</code></td></tr>
+      <tr><th>OpenJ9 scenario</th><td>Historical: Semeru / OpenJ9 21.0.13.10; current batch: 25.0.5.10</td></tr>
+      <tr><th>HotSpot scenario</th><td>Java 21 batch: Eclipse Temurin / HotSpot 21.0.13.1; Java 25 batch: Eclipse Temurin / HotSpot 25.0.5.1</td></tr>
+      <tr><th>Application SHA-256</th><td>Java 21: <code>e8d4a9653201af3a40a1c2643d51522a032df33c735aa8ced79193a574dfb418</code>; Java 25: <code>457e801461959c6edc2522aa38376fe6bbf5ed5672c4aafc6c231b96bb3c414f</code></td></tr>
       <tr><th>Liberty configuration SHA-256</th><td><code>bc25941f954bc7471255cb4abed68bf6a86b84bee073b1ddf646fc7a6f36100b</code></td></tr>
-      <tr><th>Runtime images</th><td>Digest-pinned; same base-image composition for both scenarios.</td></tr>
-      <tr><th>Resource limits</th><td>Identical across scenarios.</td></tr>
+      <tr><th>Runtime images</th><td>Digest-pinned within the Java 25 baseline batch.</td></tr>
+      <tr><th>Resource limits</th><td>Identical within each batch; the Java 21 and Java 25 HotSpot batches used different application artifact hashes.</td></tr>
     </tbody></table>
-    <p>Application, configuration, endpoints, heap bounds, network mode, and procedure were kept the same. Scenario order alternated across rounds.</p>
+    <p>Java 21 and Java 25 HotSpot batches used the same Liberty configuration, but different application artifact hashes. Java 21 used 10 warmups and 30 accepted measurements; its functional p50 / p95 were 19,350 / 20,625 ms. The batches are not a controlled Java-version comparison.</p>
   </section>
 
   <section aria-labelledby="method-title">
@@ -96,31 +89,31 @@
       <li>Build the application before measurement and use digest-pinned runtime images.</li>
       <li>Validate the images and run a smoke test.</li>
       <li>Run 10 warmups per scenario and exclude them from the aggregate.</li>
-      <li>Run 30 interleaved measurement rounds of <code>oj-base</code> and <code>hs-base</code>.</li>
+      <li>The Java 25 baseline batch ran 30 interleaved measurement rounds of <code>oj-base</code> and <code>hs-base</code>; separate Java 25 SCC and InstantOn batches each ran 10 excluded warmups and 30 measurements. The separate Java 21 batch measured only <code>hs-base</code> with 10 warmups and 30 accepted runs.</li>
       <li>Accept only successful runs with passing scenario validation and present, ordered timestamps.</li>
       <li>Require HTTP 200 and valid JSON from both readiness and functional endpoints.</li>
       <li>Calculate percentiles using index <code>floor((n − 1) × percentile)</code> over sorted durations.</li>
     </ol>
-    <p>All 60 published records pass the acceptance criteria. This matrix covers conventional startup only; it does not measure Shared Classes Cache, InstantOn, AOT, sustained throughput, or scalability.</p>
+    <p>The baseline Java 25 JSONL has 60 accepted records: 30 each for <code>oj-base</code> and <code>hs-base</code>. The SCC Java 25 JSONL has 30 accepted <code>oj-scc-warm</code> records; the InstantOn JSONL has 30 accepted <code>oj-instanton-restore</code> restores. Warmups are excluded from all published JSONL files. Java 21 AOT was not run because the tested Temurin 21 runtime lacks <code>AOTCacheOutput</code>. Current-batch Java 25 AOT remains unmeasured. Historical optimized-scenario values are transcribed separately. Neither batch measures throughput or scalability.</p>
   </section>
 
   <section aria-labelledby="limits-title">
     <h2 id="limits-title">Interpretation and limitations</h2>
-    <p>Both medians are near 20 seconds, and the observed difference is 417 ms. One matrix does not establish statistical significance or expected performance for other applications, machines, or environments. Repeat under stable conditions before making platform or SLO decisions.</p>
-    <p>This comparison is workload-specific and covers conventional startup only. Run-to-run variation and external contention can matter when differences are small.</p>
+    <p>The Java 21 and Java 25 <code>hs-base</code> p50 values differ by 539 ms, but the batches use different application artifact hashes and do not isolate the Java-version effect. One batch does not establish statistical significance or expected performance for other applications or environments.</p>
+    <p>Java 25 SCC and InstantOn are measured with accepted optimization evidence; each measured InstantOn restore has a <code>CWWKC0452I</code> restore marker. Current-batch Java 25 AOT is unmeasured. The Java 21 batch adds only the conventional HotSpot baseline; its AOT cache optimization was unavailable in the tested Java 21 runtime.</p>
     <p>This report omits the identity, inventory, and utilization data of the measurement host.</p>
   </section>
 
   <section aria-labelledby="evidence-title">
     <h2 id="evidence-title">Evidence and reproducibility</h2>
-    <p>The JSONL file contains 60 compact measured records: 30 per scenario. It preserves process, readiness, and functional timestamps; input hashes; runtime; status; and acceptance. Warmups are excluded.</p>
-    <p>File SHA-256: <code>6808df0ba02f321cf1700c39395ff48e2c5c98ca9772791a9c9bacb14b64a3a6</code>.</p>
-    <p><a href="results/java25-matched-2026-12-23.jsonl">Download JSONL evidence</a> · <a href="README.md">English README</a> · <a href="README.es.md">README en español</a></p>
-    <pre><code>sha256sum results/java25-matched-2026-12-23.jsonl
-jq -s 'group_by(.scenario) | map({scenario: .[0].scenario, runs: length})' results/java25-matched-2026-12-23.jsonl</code></pre>
+    <p>The baseline Java 25 JSONL contains 60 records: 30 each for <code>oj-base</code> and <code>hs-base</code>. The separate Java 25 SCC JSONL contains 30 accepted <code>oj-scc-warm</code> records. The Java 25 InstantOn JSONL contains 30 accepted <code>oj-instanton-restore</code> restores; every corresponding run log records <code>CWWKC0452I</code>. Java 21 JSONL contains 30 accepted <code>hs-base</code> records. All streams preserve timestamps, input hashes, runtime, status, and optimization acceptance; warmups are excluded.</p>
+    <p>Java 25 baseline SHA-256: <code>6808df0ba02f321cf1700c39395ff48e2c5c98ca9772791a9c9bacb14b64a3a6</code>. Java 25 SCC SHA-256: <code>ca27e741b6e77adad33c4c769e833f70917844c855ed27a8ad94141644d329d6</code>. Java 25 InstantOn SHA-256: <code>446b3104fda764e7d2ab16843b044bc0d3c1101810ff6a0c978b0700eddc88a1</code>. Java 21 SHA-256: <code>1d07bc0af0ddfaac3cf38550816f3a2d05502fff827c07c55cc445490cda03a2</code>.</p>
+    <p><a href="results/java25-matched-2026-12-23.jsonl">Download Java 25 baseline JSONL</a> · <a href="results/java25-oj-scc-warm-2026-12-23.jsonl">Download Java 25 SCC JSONL</a> · <a href="results/java25-oj-instanton-restore-2026-12-23.jsonl">Download Java 25 InstantOn JSONL</a> · <a href="results/java21-hs-base-2026-12-23.jsonl">Download Java 21 HotSpot JSONL</a> · <a href="README.md">English README</a> · <a href="README.es.md">README en español</a></p>
+    <pre><code>sha256sum results/java25-matched-2026-12-23.jsonl results/java25-oj-scc-warm-2026-12-23.jsonl results/java25-oj-instanton-restore-2026-12-23.jsonl results/java21-hs-base-2026-12-23.jsonl
+jq -s 'group_by(.scenario) | map({scenario: .[0].scenario, runs: length, accepted: map(select(.status == "success" and .optimization.accepted == true)) | length})' results/java25-matched-2026-12-23.jsonl results/java25-oj-scc-warm-2026-12-23.jsonl results/java25-oj-instanton-restore-2026-12-23.jsonl results/java21-hs-base-2026-12-23.jsonl</code></pre>
   </section>
 
-  <footer>Open Liberty startup benchmark · Matched Java 25 matrix · Measurement batch 2026-12-23</footer>
+  <footer>Open Liberty startup benchmark · Java 21 and Java 25 comparison · Java 25 batch 2026-12-23</footer>
 </main>
 </body>
 </html>

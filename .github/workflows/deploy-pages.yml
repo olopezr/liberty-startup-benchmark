@@ -35,6 +35,9 @@ jobs:
           cp index.html index.es.html README.md README.es.md site/
           mkdir -p site/results
           cp results/java25-matched-2026-12-23.jsonl site/results/
+          cp results/java25-oj-scc-warm-2026-12-23.jsonl site/results/
+          cp results/java25-oj-instanton-restore-2026-12-23.jsonl site/results/
+          cp results/java21-hs-base-2026-12-23.jsonl site/results/
       - uses: actions/configure-pages@v5
         with:
           enablement: true
