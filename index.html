@@ -25,6 +25,19 @@
     .unit { color:var(--muted); font:400 .8rem/1.4 ui-sans-serif,system-ui,sans-serif; letter-spacing:0; }
     .delta { margin:18px 0 0; padding:16px 18px; border-left:3px solid var(--accent); background:#12251f; border-radius:0 10px 10px 0; }
     section { margin-top:18px; padding:24px; }
+    .chart { margin:22px 0 8px; overflow-x:auto; }
+    pre { max-width:100%; overflow-x:auto; }
+    .chart svg { display:block; width:100%; min-width:760px; height:auto; }
+    .chart text { fill:var(--muted); font:13px ui-sans-serif,system-ui,sans-serif; }
+    .chart .scenario { fill:var(--text); font-weight:650; }
+    .chart .axis,.chart .gridline { stroke:var(--line); stroke-width:1; }
+    .chart .range { fill:none; stroke-width:5; stroke-linecap:round; }
+    .chart .current { stroke:var(--accent); }
+    .chart .historical { stroke:var(--blue); stroke-dasharray:6 5; }
+    .chart .p50 { stroke:var(--panel); stroke-width:2; }
+    .chart .p95 { stroke-width:2; }
+    .chart .legend-swatch { stroke-width:4; }
+    .chart-caption { color:var(--muted); font-size:.9rem; }
     table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
     th,td { padding:11px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
     th { color:var(--muted); font-size:.86rem; font-weight:600; }
@@ -51,6 +64,52 @@
   <section aria-labelledby="results-title">
     <h2 id="results-title">Java 21 and Java 25 results across the five scenarios</h2>
     <p>The historical Java 21/OpenJ9 batch has 30 accepted measurements for its scenarios. The new Java 21 Temurin / HotSpot batch has 30 accepted <code>hs-base</code> measurements (10 warmups excluded); Java 21 AOT cache is unavailable because the tested runtime lacks <code>AOTCacheOutput</code>. Java 25 batches contain 30 accepted measurements each for <code>oj-base</code>, <code>oj-scc-warm</code>, <code>oj-instanton-restore</code>, and <code>hs-base</code>. InstantOn has 10 excluded warmups; each of its 30 measured restores has successful status, accepted optimization evidence, and a <code>CWWKC0452I</code> marker. Current-batch AOT remains unmeasured.</p>
+    <figure class="chart" aria-labelledby="timing-chart-caption">
+      <svg viewBox="0 0 1000 390" role="img" aria-labelledby="timing-chart-title timing-chart-desc">
+        <title id="timing-chart-title">Functional response time ranges by scenario</title>
+        <desc id="timing-chart-desc">Horizontal ranges show p50 to p95 in seconds on a zero to 35 second scale. Green solid marks are current batches; blue dashed marks are historical results. Missing measurements are not plotted.</desc>
+        <line class="axis" x1="275" y1="34" x2="955" y2="34" />
+        <g aria-hidden="true">
+          <line class="gridline" x1="275" y1="34" x2="275" y2="357" /><text x="275" y="23" text-anchor="middle">0 s</text>
+          <line class="gridline" x1="372" y1="34" x2="372" y2="357" /><text x="372" y="23" text-anchor="middle">5 s</text>
+          <line class="gridline" x1="469" y1="34" x2="469" y2="357" /><text x="469" y="23" text-anchor="middle">10 s</text>
+          <line class="gridline" x1="566" y1="34" x2="566" y2="357" /><text x="566" y="23" text-anchor="middle">15 s</text>
+          <line class="gridline" x1="664" y1="34" x2="664" y2="357" /><text x="664" y="23" text-anchor="middle">20 s</text>
+          <line class="gridline" x1="761" y1="34" x2="761" y2="357" /><text x="761" y="23" text-anchor="middle">25 s</text>
+          <line class="gridline" x1="858" y1="34" x2="858" y2="357" /><text x="858" y="23" text-anchor="middle">30 s</text>
+          <line class="gridline" x1="955" y1="34" x2="955" y2="357" /><text x="955" y="23" text-anchor="middle">35 s</text>
+          <text x="150" y="70" text-anchor="end">J21 · historical</text><text x="150" y="90" text-anchor="end">J25 · current</text>
+          <text class="scenario" x="18" y="82">OpenJ9 base</text>
+          <text x="150" y="130" text-anchor="end">J21 · historical</text><text x="150" y="150" text-anchor="end">J25 · current</text>
+          <text class="scenario" x="18" y="142">OpenJ9 + SCC</text>
+          <text x="150" y="190" text-anchor="end">J21 · historical</text><text x="150" y="210" text-anchor="end">J25 · current</text>
+          <text class="scenario" x="18" y="202">InstantOn restore</text>
+          <text x="150" y="250" text-anchor="end">J21 · current</text><text x="150" y="270" text-anchor="end">J25 · historical</text><text x="150" y="290" text-anchor="end">J25 · current</text>
+          <text class="scenario" x="18" y="274">HotSpot base</text>
+          <text x="150" y="340" text-anchor="end">J25 · historical</text>
+          <text class="scenario" x="18" y="344">HotSpot AOT warm</text>
+        </g>
+        <g aria-hidden="true">
+          <line class="range historical" x1="809" y1="70" x2="903" y2="70" /><circle class="p50 historical" cx="809" cy="70" r="6" /><line class="p95 historical" x1="903" y1="63" x2="903" y2="77" /><text x="911" y="74">27.5–32.3</text>
+          <line class="range current" x1="653" y1="90" x2="672" y2="90" /><circle class="p50 current" cx="653" cy="90" r="6" /><line class="p95 current" x1="672" y1="83" x2="672" y2="97" /><text x="680" y="94">19.5–20.4</text>
+          <line class="range historical" x1="723" y1="130" x2="889" y2="130" /><circle class="p50 historical" cx="723" cy="130" r="6" /><line class="p95 historical" x1="889" y1="123" x2="889" y2="137" /><text x="897" y="134">23.1–31.6</text>
+          <line class="range current" x1="641" y1="150" x2="657" y2="150" /><circle class="p50 current" cx="641" cy="150" r="6" /><line class="p95 current" x1="657" y1="143" x2="657" y2="157" /><text x="665" y="154">18.9–19.6</text>
+          <line class="range historical" x1="381" y1="190" x2="468" y2="190" /><circle class="p50 historical" cx="381" cy="190" r="6" /><line class="p95 historical" x1="468" y1="183" x2="468" y2="197" /><text x="476" y="194">5.4–9.9</text>
+          <line class="range current" x1="385" y1="210" x2="389" y2="210" /><circle class="p50 current" cx="385" cy="210" r="6" /><line class="p95 current" x1="389" y1="203" x2="389" y2="217" /><text x="397" y="214">5.7–5.9</text>
+          <line class="range current" x1="651" y1="250" x2="676" y2="250" /><circle class="p50 current" cx="651" cy="250" r="6" /><line class="p95 current" x1="676" y1="243" x2="676" y2="257" /><text x="684" y="254">19.4–20.6</text>
+          <line class="range historical" x1="665" y1="270" x2="680" y2="270" /><circle class="p50 historical" cx="665" cy="270" r="6" /><line class="p95 historical" x1="680" y1="263" x2="680" y2="277" /><text x="688" y="274">20.1–20.9</text>
+          <line class="range current" x1="661" y1="290" x2="675" y2="290" /><circle class="p50 current" cx="661" cy="290" r="6" /><line class="p95 current" x1="675" y1="283" x2="675" y2="297" /><text x="683" y="294">19.9–20.6</text>
+          <line class="range historical" x1="666" y1="340" x2="763" y2="340" /><circle class="p50 historical" cx="666" cy="340" r="6" /><line class="p95 historical" x1="763" y1="333" x2="763" y2="347" /><text x="771" y="344">20.1–25.1</text>
+        </g>
+        <g aria-hidden="true" transform="translate(285 380)">
+          <line class="range current legend-swatch" x1="0" y1="0" x2="26" y2="0" /><text x="34" y="4">Current batch</text>
+          <line class="range historical legend-swatch" x1="155" y1="0" x2="181" y2="0" /><text x="189" y="4">Historical result</text>
+          <circle class="p50 current" cx="350" cy="0" r="6" /><text x="362" y="4">p50</text>
+          <line class="p95 current" x1="425" y1="-7" x2="425" y2="7" /><text x="435" y="4">p95</text>
+        </g>
+      </svg>
+      <figcaption id="timing-chart-caption" class="chart-caption">Functional response time, p50 to p95 (seconds). Point = p50; end cap = p95. Solid green = current batch; dashed blue = historical result. Exact values and sample counts are in the table below; unmeasured scenarios are omitted, not shown as zero.</figcaption>
+    </figure>
     <table><thead><tr><th>Scenario</th><th>Java 21 runtime and functional p50 / p95</th><th>Java 25 runtime and functional p50 / p95</th><th>Evidence status</th></tr></thead>
       <tbody>
         <tr><td><code>oj-base</code></td><td>Semeru / OpenJ9 21.0.13.10 · 27,452 / 32,321 ms (historical)</td><td>Semeru / OpenJ9 25.0.5.10 · 19,472 / 20,442 ms (30 accepted)</td><td>Historical Java 21; current Java 25 batch</td></tr>
